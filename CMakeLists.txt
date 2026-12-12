@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.24)
+project(npc_follow LANGUAGES C CXX)
+set(SWML_SDK_DIR "" CACHE PATH "SWML SDK folder (the one with SwmlMod.cmake)")
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_subdirectory("${SWML_SDK_DIR}" swml_sdk)
+swml_add_mod(npc_follow SOURCES src/follow.cpp)

@@ -1,0 +1,30 @@
+# NPC Follow Fix
+
+Following NPCs ("Follow me") stop getting stuck and stop giving up on you.
+
+- A breadcrumb straight above or below the NPC counts as reached (the game needs it within 0.5 m including height,
+  so a step up of 1 m made the NPC run back and forth under it).
+- Stuck for 1 s: the NPC jumps toward the next breadcrumb, the way you would (rails, fences, kerbs).
+- Stuck on a breadcrumb for 2 s: the NPC is lifted onto it (small hops only, up to 2.5 m up / 3 m across, or up to
+  6 m across when the breadcrumb is more than 1 m below, because you jumped down off something). This works on boats
+  too (an NPC that fell through a hatch); there it is set 25 cm above the deck so it can't start inside it.
+- Still stuck at 3.5 s: that breadcrumb is skipped. After 3 skips in a row with nothing reached, the NPC is moved
+  onto the next breadcrumb instead.
+- The same breadcrumb in front for 8 s (for example the seat you got out of again): it's skipped.
+- Shortcut: when a later breadcrumb is within 2.5 m of the NPC (at about its height) and the path in between is a real
+  detour (at least 6 m, and 2.5 times the straight distance), the older ones are dropped, so it heads on from there
+  instead of retracing the whole way you went. Walking round a hatch doesn't count, so it won't cut across the hole.
+- More than 8 m behind: the NPC walks after you along the path you walked; if it makes no progress for 10 s it's
+  moved to the next spot you stood on. If you drove, sailed, swam or flew off, it waits where it is and carries on
+  when you're back on foot nearby.
+- Swimming: breadcrumbs more than 2 m below a swimming NPC (your sunk boat) are dropped at once, and no lift or move
+  ever puts an NPC below sea level.
+- The game's own "give up" never ends the follow. Telling the NPC to stop, carrying it, or a mission still does.
+
+Multiplayer: switches itself off while other players are connected (follow state isn't synced between players yet).
+
+Settings: change them in the SWML launcher (each one explains itself there); they take effect the next time the game
+starts. Defaults are in `settings.default.ini`, allowed values in `settings.schema.json`.
+Log: `%LOCALAPPDATA%\swml\logs\mods\npc_follow.log`.
+
+Game build 0x6b1d3ac3 (Stormworks v1.15.32, 2026-12-12). On another build the mod checks the game code it needs and switches itself off if it differs.

@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "settings": [
+    {
+      "id": "keep_following",
+      "section": "follow",
+      "key": "keep_following",
+      "type": "bool",
+      "default": true,
+      "restart": true,
+      "description": "On: the NPC never gives up following on its own (stuck too long, or more than 8 m behind).\nIt still stops when you tell it to, when it's carried, or when a mission takes it over.\nOff: the game's own rules, so it may give up."
+    },
+    {
+      "id": "sideways_reach",
+      "section": "follow",
+      "key": "sideways_reach",
+      "type": "bool",
+      "default": true,
+      "restart": true,
+      "description": "On: a step of your path straight above or below the NPC counts as reached.\nOff: the game's rule, which needs the NPC within 0.5 m including height, so a 1 m step up can leave it running back and forth."
+    },
+    {
+      "id": "reach_height",
+      "section": "follow",
+      "key": "reach_height",
+      "type": "number",
+      "default": 2,
+      "min": 0,
+      "max": 5,
+      "restart": true,
+      "description": "How far up or down a step of your path can be and still count as reached, in metres.\n0 to 5. Default 2. Only used when 'Reach steps above or below' is on."
+    },
+    {
+      "id": "lift_after_seconds",
+      "section": "follow",
+      "key": "lift_after_seconds",
+      "type": "number",
+      "default": 2,
+      "min": 0,
+      "max": 3.9,
+      "restart": true,
+      "description": "Seconds stuck on a step before the NPC is lifted onto it.\n0 to 3.9 (the game gives up at 4). Default 2. 0 = never lift."
+    },
+    {
+      "id": "lift_max_height",
+      "section": "follow",
+      "key": "lift_max_height",
+      "type": "number",
+      "default": 2.5,
+      "min": 0,
+      "max": 5,
+      "restart": true,
+      "description": "Highest the NPC can be lifted, in metres.\n0 to 5. Default 2.5."
+    },
+    {
+      "id": "lift_max_drop",
+      "section": "follow",
+      "key": "lift_max_drop",
+      "type": "number",
+      "default": 3,
+      "min": 0,
+      "max": 10,
+      "restart": true,
+      "description": "Deepest the NPC can be lifted down, in metres.\n0 to 10. Default 3."
+    },
+    {
+      "id": "lift_max_distance",
+      "section": "follow",
+      "key": "lift_max_distance",
+      "type": "number",
+      "default": 3,
+      "min": 0,
+      "max": 6,
+      "restart": true,
+      "description": "Longest sideways lift, in metres.\n0 to 6. Default 3."
+    },
+    {
+      "id": "skip_after_seconds",
+      "section": "follow",
+      "key": "skip_after_seconds",
+      "type": "number",
+      "default": 3.5,
+      "min": 0,
+      "max": 3.9,
+      "restart": true,
+      "description": "Seconds stuck before a step the NPC can't reach is skipped.\n0 to 3.9 (the game gives up at 4). Default 3.5. 0 = never skip."
+    },
+    {
+      "id": "catch_up",
+      "section": "follow",
+      "key": "catch_up",
+      "type": "bool",
+      "default": true,
+      "restart": true,
+      "description": "On: when you're more than 8 m ahead, the NPC walks after you along your path.\nOff: the game's rule, which stops following at 8 m."
+    },
+    {
+      "id": "catch_up_move_after_seconds",
+      "section": "follow",
+      "key": "catch_up_move_after_seconds",
+      "type": "number",
+      "default": 10,
+      "min": 0,
+      "max": 600,
+      "restart": true,
+      "description": "Seconds of catching up with no progress before the NPC is moved to the next spot you stood on.\n0 to 600. Default 10. 0 = never move it."
+    },
+    {
+      "id": "jump",
+      "section": "follow",
+      "key": "jump",
+      "type": "bool",
+      "default": true,
+      "restart": true,
+      "description": "On: after a short time stuck, the NPC jumps toward the next step of your path, the way you would (rails, fences, kerbs).\nOff: it never jumps."
+    },
+    {
+      "id": "jump_after_seconds",
+      "section": "follow",
+      "key": "jump_after_seconds",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 3.9,
+      "restart": true,
+      "description": "Seconds stuck before the NPC jumps.\n0 to 3.9. Default 1. 0 = never jump."
+    },
+    {
+      "id": "drop_max_distance",
+      "section": "follow",
+      "key": "drop_max_distance",
+      "type": "number",
+      "default": 6,
+      "min": 0,
+      "max": 10,
+      "restart": true,
+      "description": "How far sideways a step more than 1 m below the NPC can be and still be lifted onto, in metres (you jumped down off something).\n0 to 10. Default 6."
+    },
+    {
+      "id": "unstick_after_skips",
+      "section": "follow",
+      "key": "unstick_after_skips",
+      "type": "number",
+      "default": 3,
+      "min": 0,
+      "max": 20,
+      "restart": true,
+      "description": "After this many skipped steps in a row with none reached, the NPC is moved onto the next step.\n0 to 20. Default 3. 0 = never."
+    },
+    {
+      "id": "stall_seconds",
+      "section": "follow",
+      "key": "stall_seconds",
+      "type": "number",
+      "default": 8,
+      "min": 0,
+      "max": 120,
+      "restart": true,
+      "description": "Seconds on the same step of your path before it is skipped, whatever kind it is (for example a seat you got out of again).\n0 to 120. Default 8. 0 = never."
+    },
+    {
+      "id": "shortcut",
+      "section": "follow",
+      "key": "shortcut",
+      "type": "bool",
+      "default": true,
+      "restart": true,
+      "description": "On: when a later step of your path is right next to the NPC, it drops the older steps and heads on from there, instead of retracing the whole way you went.\nOff: it always walks your whole path."
+    },
+    {
+      "id": "shortcut_distance",
+      "section": "follow",
+      "key": "shortcut_distance",
+      "type": "number",
+      "default": 2.5,
+      "min": 0.5,
+      "max": 6,
+      "restart": true,
+      "description": "How close a later step of your path must be to the NPC (and within 1 m of its height) for the shortcut, in metres.\n0.5 to 6. Default 2.5. Larger cuts more corners but may aim it at you through a thin wall."
+    }
+  ]
+}
