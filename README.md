@@ -31,6 +31,6 @@ Settings: change them in the SWML launcher (each one explains itself there); the
 starts. Defaults are in `settings.default.ini`, allowed values in `settings.schema.json`.
 Log: `%LOCALAPPDATA%\swml\logs\mods\npc_follow.log`.
 
-Game build 0x6b1d3ac3 (Stormworks v1.15.32, 2026-12-12). On another build the mod checks the game code it needs and switches itself off if it differs.
+Game build 0x6b21ad68 (Stormworks v1.15.33, 2026-12-16; v1.15.32 needs version 0.2.2). On another build the mod checks the game code it needs and switches itself off if it differs.
 
 Licence: MIT. See LICENSE.
