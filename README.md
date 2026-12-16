@@ -23,8 +23,14 @@ Following NPCs ("Follow me") stop getting stuck and stop giving up on you.
 
 Multiplayer: switches itself off while other players are connected (follow state isn't synced between players yet).
 
+Install: in the SWML launcher open the Community tab, find NPC Follow Fix and install it, then start the game through
+SWML. Or download `npc_follow-<version>.zip` from the releases (https://github.com/davidnendza/npc-follow-fix/releases),
+click Add Mods... in the SWML window and pick the zip.
+
 Settings: change them in the SWML launcher (each one explains itself there); they take effect the next time the game
 starts. Defaults are in `settings.default.ini`, allowed values in `settings.schema.json`.
 Log: `%LOCALAPPDATA%\swml\logs\mods\npc_follow.log`.
 
 Game build 0x6b1d3ac3 (Stormworks v1.15.32, 2026-12-12). On another build the mod checks the game code it needs and switches itself off if it differs.
+
+Licence: MIT. See LICENSE.

@@ -1,8 +1,6 @@
 // NPC Follow Fix: following NPCs stop getting stuck on breadcrumbs and stop giving up on their own.
 //
-// Game code (build 0x6b1d3ac3, v1.15.32 of 2026-12-12; ported from 0x6b1c07cc / v1.15.29: code moved, character
-// field offsets and vtable slots unchanged; 0x6b1c07cc had the same code as 0x6b17ced0 / v1.15.28, ported from
-// 0x6b0b0b98; vault notes reference-npc-follow-ai and project-npc-ai-proof, whose RVAs are for 0x6b0b0b98):
+// Game code (build 0x6b1d3ac3, Stormworks v1.15.32 of 2026-12-12; all addresses below are RVAs in that build):
 // - 0x7ca320(P, character) runs every tick for a following character (state +0x28c == 5), called from the character
 //   update at 0x7c457a. *P + 0x6568 is the world the character code passes on (0x7c41a3).
 // - The leader drops breadcrumbs every 0.25 m into the follower's ring at +0x748 (data, +8 capacity, +0xc head,
@@ -448,7 +446,7 @@ bool before_follow(void* p_arg, uintptr_t ch, ULONGLONG now) {
             swlog("[%.1f] npc %06x: stalled %.0f s on a %s crumb %.2f m away, %+.2f m up: skipped it", secs(),
                   id_of(ch), double(now - n.front_since) / 1000.0,
                   v.front_type == kTypeGround ? "ground" : v.front_type == 2 ? "vehicle" : v.front_type == 3 ? "seat"
-                                                                                                          : "other",
+                  : "other",
                   h, dy);
             n.front_since = now;
             return false;
@@ -656,7 +654,7 @@ void read_bool(const wchar_t* name, bool& out) {
 bool setup() {
     g_t0 = GetTickCount64();
     const uintptr_t base = game_base();
-    swlog("NPC Follow Fix 0.2.1, game build %08x (made for 6b1d3ac3)", game_build());
+    swlog("NPC Follow Fix 0.2.2, game build %08x (made for 6b1d3ac3)", game_build());
     for (const Check& c : kChecks)
         if (memcmp(reinterpret_cast<const void*>(base + c.rva), c.b, c.len) != 0) {
             swlog("code at rva %llx doesn't match this game version: off", static_cast<unsigned long long>(c.rva));
