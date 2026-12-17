@@ -33,7 +33,11 @@
 //   around a hatch.
 // - After the game runs: clears the give-up flag, so only "stop following", carrying, the leader leaving or a mission
 //   ends a follow. Reached crumbs are handed to the next NPC in the line, the way the game does (0x7cc2ff).
+// - 0.2.4: the RVAs here are the addresses on build 0x6b21ad68; addr_find (game_addrs.h) finds the same code on the
+//   running build, so the mod keeps working after a game update unless that code changed.
+#include "addr_find.h"
 #include "game.h"
+#include "game_addrs.h"
 #include "hooks.h"
 #include "log.h"
 #include "resolve.h"
@@ -44,6 +48,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <iterator>
 #include <mutex>
 #include <string>
 #include <unordered_map>
@@ -116,6 +121,7 @@ CopyFn g_copy = nullptr;
 MoveFn g_move = nullptr;
 RefreshFn g_refresh = nullptr;
 uintptr_t g_setpos = 0; // expected address of the character's vtable slot 0x128
+uintptr_t g_follow_at = 0; // the follower function on the running build
 bool g_ready = false;
 uintptr_t g_vt_char = 0;
 
@@ -617,7 +623,7 @@ void __fastcall follow_detour(void* p_arg, void* chp) {
 
 bool install_hook() {
     if (!g_ready) return true;
-    if (!hook_address(game_base() + kFollowRva, reinterpret_cast<void*>(&follow_detour),
+    if (!hook_address(g_follow_at, reinterpret_cast<void*>(&follow_detour),
                       reinterpret_cast<void**>(&g_follow))) {
         g_ready = false;
         mod_status("Off: couldn't hook the follower function (see npc_follow.log)");
@@ -654,25 +660,38 @@ void read_bool(const wchar_t* name, bool& out) {
 bool setup() {
     g_t0 = GetTickCount64();
     const uintptr_t base = game_base();
-    swlog("NPC Follow Fix 0.2.3, game build %08x (made for 6b21ad68)", game_build());
+    swlog("NPC Follow Fix 0.2.4");
+    const int failed = addr_find::init(game_addrs::kRecipes, game_addrs::kChecks,
+                                       [](const char* name) { swlog("not found: %s", name); });
+    swlog("game build %08x; addresses found at run time (reference build %08x)", game_build(), game_addrs::kRefBuild);
+    if (failed) swlog("%d of %zu game addresses not found", failed, std::size(game_addrs::kRecipes));
     for (const Check& c : kChecks)
-        if (memcmp(reinterpret_cast<const void*>(base + c.rva), c.b, c.len) != 0) {
+        if (!addr_find::same(uint32_t(c.rva), c.b, c.len)) {
             swlog("code at rva %llx doesn't match this game version: off", static_cast<unsigned long long>(c.rva));
             mod_status("Off: the game code it needs looks different (new game version?)");
             return true;
         }
+    // the checks above cover every other function (same() fails on an address it couldn't find); the follower's entry
+    // has none, since another mod may have hooked it
+    g_follow_at = addr_find::live(kFollowRva);
+    if (!g_follow_at) {
+        swlog("follower function (rva %llx) not found in this game version: off",
+              static_cast<unsigned long long>(kFollowRva));
+        mod_status("Off: the game code it needs looks different (new game version?)");
+        return true;
+    }
     g_vt_char = native_find_vtable("c_scene_object_character");
     if (!g_vt_char) {
         mod_status("Off: character class not found");
         swlog("c_scene_object_character vtable not found: off");
         return true;
     }
-    g_setpos = base + kSetPosRva;
+    g_setpos = addr_find::live(kSetPosRva);
     if (rd(g_vt_char + kSetPosSlot) != g_setpos) {
         mod_status("Off: character set-position method not where expected");
         swlog("vtable slot 0x128 is %llx, expected rva %llx: off",
               static_cast<unsigned long long>(rd(g_vt_char + kSetPosSlot) - base),
-              static_cast<unsigned long long>(kSetPosRva));
+              static_cast<unsigned long long>(addr_find::here(kSetPosRva)));
         return true;
     }
     read_bool(L"keep_following", s_keep);
@@ -701,11 +720,11 @@ bool setup() {
     s_hop_ticks = uint32_t(hop_s * 60.0 + 0.5);
     s_drop_ticks = uint32_t(drop_s * 60.0 + 0.5);
     s_catch_up_tp_ms = ULONGLONG(tp_s * 1000.0 + 0.5);
-    g_push = reinterpret_cast<PushFn>(base + kPushRva);
-    g_pop = reinterpret_cast<PopFn>(base + kPopRva);
-    g_copy = reinterpret_cast<CopyFn>(base + kCopyRva);
-    g_move = reinterpret_cast<MoveFn>(base + kMoveRva);
-    g_refresh = reinterpret_cast<RefreshFn>(base + kRefreshRva);
+    g_push = reinterpret_cast<PushFn>(addr_find::live(kPushRva));
+    g_pop = reinterpret_cast<PopFn>(addr_find::live(kPopRva));
+    g_copy = reinterpret_cast<CopyFn>(addr_find::live(kCopyRva));
+    g_move = reinterpret_cast<MoveFn>(addr_find::live(kMoveRva));
+    g_refresh = reinterpret_cast<RefreshFn>(addr_find::live(kRefreshRva));
     g_ready = true;
     swlog("ready: keep following %d, sideways reach %d (up to %.1f m), jump %d after %.1f s, lift after %.1f s (up "
           "%.1f / down %.1f m, within %.1f m, %.1f m when dropping), skip after %.1f s, unstick after %u skips, stall "

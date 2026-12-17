@@ -31,6 +31,12 @@ Settings: change them in the SWML launcher (each one explains itself there); the
 starts. Defaults are in `settings.default.ini`, allowed values in `settings.schema.json`.
 Log: `%LOCALAPPDATA%\swml\logs\mods\npc_follow.log`.
 
-Game build 0x6b21ad68 (Stormworks v1.15.33, 2026-12-16; v1.15.32 needs version 0.2.2). On another build the mod checks the game code it needs and switches itself off if it differs.
+Made for game build 0x6b21ad68 (Stormworks v1.15.33, 2026-12-16; v1.15.32 needs version 0.2.2). From 0.2.4 it finds the
+game code it needs at start, so it keeps working after a game update unless that code changed. It checks that code and
+switches itself off if it can't find it or it looks different.
+
+Changes:
+- 0.2.4: game addresses are now found at run time, so the mod keeps working after a game update unless the code it
+  relies on changed.
 
 Licence: MIT. See LICENSE.
