@@ -20,6 +20,7 @@
 #include <cstring>
 #include <vector>
 
+#include "game.h"          // game_base
 #include "port_runtime.h"  // port_pristine_image
 
 namespace addr_find {
@@ -249,7 +250,7 @@ int init(const Recipe (&recipes)[R], const CheckSpec (&checks)[C], Fail fail, ui
     State& s = state();
     s.recipes = recipes, s.recipe_count = R, s.checks = checks, s.check_count = C;
     s.rva.assign(R, 0);
-    if (!open_image(s.im, module ? module : reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr)), scan)) {
+    if (!open_image(s.im, module ? module : game_base(), scan)) {
         s.failed = int(R);
         return s.failed;
     }

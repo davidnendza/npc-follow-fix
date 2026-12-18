@@ -660,7 +660,7 @@ void read_bool(const wchar_t* name, bool& out) {
 bool setup() {
     g_t0 = GetTickCount64();
     const uintptr_t base = game_base();
-    swlog("NPC Follow Fix 0.2.4");
+    swlog("NPC Follow Fix 0.2.5");
     const int failed = addr_find::init(game_addrs::kRecipes, game_addrs::kChecks,
                                        [](const char* name) { swlog("not found: %s", name); });
     swlog("game build %08x; addresses found at run time (reference build %08x)", game_build(), game_addrs::kRefBuild);

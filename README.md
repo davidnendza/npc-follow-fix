@@ -36,6 +36,8 @@ game code it needs at start, so it keeps working after a game update unless that
 switches itself off if it can't find it or it looks different.
 
 Changes:
+- 0.2.5: the mod no longer asks Windows for the game's module handle (GetModuleHandle) when it starts its address
+  search; it uses the SWML SDK's game_base() instead, which SWML's publishing checks require. Nothing else changed.
 - 0.2.4: game addresses are now found at run time, so the mod keeps working after a game update unless the code it
   relies on changed.
 
